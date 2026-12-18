@@ -5,9 +5,9 @@ I'm building this project primarily for my own learning. When writing code, call
 - Python
 - FastAPI
 - SQL/ SQLAlchemy
+- CI
 - Docker
 - Progressive Web Apps (PWAs)
-- CI
 - Service Workers
 - AI Agents in Production:
   - Evals
