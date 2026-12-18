@@ -1,3 +1,19 @@
+## Purpose
+
+I'm building this project primarily for my own learning. When writing code, call out important concepts and takeaways for the following general categories:
+
+- Python
+- FastAPI
+- SQL/ SQLAlchemy
+- Progressive Web Apps (PWAs)
+- CI
+- Service Workers
+- AI Agents in Production:
+  - Evals
+  - Monitoring
+
+Save these "teaching moments" as markdown files in the `@/docs/learning` directory. Include a mini-quiz at the end of each.
+
 ## Agent skills
 
 ### Issue tracker
