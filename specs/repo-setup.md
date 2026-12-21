@@ -95,23 +95,23 @@ A single workflow that runs on every push and PR, with no path filters (so requi
 Each step is one small, focused PR. Each adds a `docs/learning/` note with a mini-quiz and extends CI with its own checks.
 
 1. **Root toolchain.** Pin files, pnpm workspace + catalogs, uv workspace root, Nx init, ESLint + Prettier base config, prek, `.gitignore`, Dependabot.
-   *Done when:* `pnpm install`, `uv sync` and `prek run --all-files` succeed on a clean clone.
+   _Done when:_ `pnpm install`, `uv sync` and `prek run --all-files` succeed on a clean clone.
 2. **API skeleton + CI.** FastAPI app under `/api` with `/api/health`, `pydantic-settings`, `structlog`, Ruff, basedpyright, pytest, and the hand-written `project.json`. Adds the first `ci.yml`.
-   *Done when:* `nx run-many -t lint typecheck test -p api` passes locally and in CI.
+   _Done when:_ `nx run-many -t lint typecheck test -p api` passes locally and in CI.
 3. **Database.** Compose Postgres, async SQLAlchemy + psycopg 3, Alembic (async), the DB-aware health check, the rollback-per-test fixture, and a CI Postgres service.
-   *Done when:* tests build the schema through migrations and pass, and `/api/health` reports database status.
+   _Done when:_ tests build the schema through migrations and pass, and `/api/health` reports database status.
 4. **Web skeleton.** Vite + React + TS, Vitest + RTL, the module-boundary tags and rule, the TanStack Query provider, and the Vite `/api` proxy.
-   *Done when:* `web` lint, typecheck, test and build pass, and the dev server proxies `/api/health`.
+   _Done when:_ `web` lint, typecheck, test and build pass, and the dev server proxies `/api/health`.
 5. **Contract.** `export-openapi`, Orval config and `libs/api-client`, with web displaying API health through a generated hook. Adds the drift and oasdiff checks to CI.
-   *Done when:* changing an API response without regenerating fails CI, and a breaking change without the label fails CI.
+   _Done when:_ changing an API response without regenerating fails CI, and a breaking change without the label fails CI.
 6. **PWA.** Manifest and icons, `sw.ts`, and the update prompt.
-   *Done when:* the production build is installable, works offline for the app shell, and never caches `/api/*`.
+   _Done when:_ the production build is installable, works offline for the app shell, and never caches `/api/*`.
 7. **Docker + Caddy.** Multi-stage uv Dockerfile for `api`, Caddy Dockerfile for `web`, the Caddyfile (proxy, caching headers, request IDs, JSON logs), and the `prod` Compose profile.
-   *Done when:* `docker compose --profile prod up --build` serves the PWA and `/api/health` through Caddy.
+   _Done when:_ `docker compose --profile prod up --build` serves the PWA and `/api/health` through Caddy.
 8. **E2E.** Playwright smoke test in `apps/e2e` against the `prod` profile, run in CI.
-   *Done when:* CI loads the page through Caddy, gets healthy `/api/health`, and confirms the service worker registered and the manifest is valid.
+   _Done when:_ CI loads the page through Caddy, gets healthy `/api/health`, and confirms the service worker registered and the manifest is valid.
 9. **Railway.** A `railway.json` per service, Postgres with the reference variable, the pre-deploy migration, PR environments and "Wait for CI".
-   *Done when:* merging to `main` deploys production, opening a PR creates a working PR environment, and the API has no public domain.
+   _Done when:_ merging to `main` deploys production, opening a PR creates a working PR environment, and the API has no public domain.
 10. **Docs.** README architecture section with a diagram.
 
 ## Out of scope

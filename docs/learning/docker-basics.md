@@ -8,20 +8,20 @@ It fixes the "works on my machine" problem. Instead of "install Python 3.13, the
 
 ### Core vocabulary
 
-| Term | What it is | Analogy |
-|---|---|---|
-| **Dockerfile** | Text recipe for building an image | Recipe |
-| **Image** | Built, read-only snapshot made from a Dockerfile | Cake mould / class |
-| **Container** | A running instance of an image | The cake / object instance |
-| **Registry** | Where images are stored and shared (Docker Hub, GHCR) | npm / PyPI for images |
-| **Volume** | Persistent storage that outlives a container | External hard drive |
-| **Docker Compose** | YAML file that runs several containers together (API + DB) | Orchestra conductor |
+| Term               | What it is                                                 | Analogy                    |
+| ------------------ | ---------------------------------------------------------- | -------------------------- |
+| **Dockerfile**     | Text recipe for building an image                          | Recipe                     |
+| **Image**          | Built, read-only snapshot made from a Dockerfile           | Cake mould / class         |
+| **Container**      | A running instance of an image                             | The cake / object instance |
+| **Registry**       | Where images are stored and shared (Docker Hub, GHCR)      | npm / PyPI for images      |
+| **Volume**         | Persistent storage that outlives a container               | External hard drive        |
+| **Docker Compose** | YAML file that runs several containers together (API + DB) | Orchestra conductor        |
 
 ### Containers vs virtual machines
 
 - A **VM** emulates a whole computer with its own kernel. It's heavy and boots in minutes.
 - A **container** shares the host's Linux kernel and isolates only the process. It's light and starts in seconds.
-- **macOS caveat:** containers need a *Linux* kernel, so on a Mac Docker quietly runs one small Linux VM and puts all your containers inside it. That's why you install a desktop app instead of just a CLI.
+- **macOS caveat:** containers need a _Linux_ kernel, so on a Mac Docker quietly runs one small Linux VM and puts all your containers inside it. That's why you install a desktop app instead of just a CLI.
 
 ### Layers and caching (the most important performance idea)
 
@@ -48,11 +48,11 @@ Your machine: **Intel (x86_64), macOS 26, Homebrew installed, no Docker yet.**
 
 ### Pick a runtime
 
-| Option | Pros | Cons |
-|---|---|---|
+| Option                                        | Pros                                    | Cons                                                           |
+| --------------------------------------------- | --------------------------------------- | -------------------------------------------------------------- |
 | **Docker Desktop** (recommended for learning) | Official, GUI, most tutorials assume it | Heavier on RAM; free only for personal use or small businesses |
-| **OrbStack** | Fast, light, drop-in replacement | Paid for commercial use |
-| **Colima** | Open source, CLI-only | More manual setup |
+| **OrbStack**                                  | Fast, light, drop-in replacement        | Paid for commercial use                                        |
+| **Colima**                                    | Open source, CLI-only                   | More manual setup                                              |
 
 All three give you the same `docker` CLI, so everything you learn carries over.
 
