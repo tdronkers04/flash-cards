@@ -2,6 +2,8 @@
 
 I'm building this project primarily for my own learning. When writing code, call out important concepts and takeaways for the following general categories:
 
+- Monorepos
+- Nx
 - Python
 - FastAPI
 - SQL/ SQLAlchemy
