@@ -54,7 +54,7 @@ members = ["apps/*"]
 
 - **One `uv.lock` and one `.venv`** for every Python member, which is the same idea as pnpm's single lockfile.
 - **`[dependency-groups] dev`** holds repo-wide tools (Ruff). `uv sync` installs them.
-- **`uv lock --check`** fails if `uv.lock` is out of date with any `pyproject.toml`. It runs in the git hook now, and in CI once the workflow lands (ticket 2).
+- **`uv lock --check`** fails if `uv.lock` is out of date with any `pyproject.toml`. It runs in the git hook and in CI.
 
 ## Version pins
 

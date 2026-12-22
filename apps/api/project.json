@@ -1,0 +1,56 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "api",
+  "projectType": "application",
+  "sourceRoot": "apps/api/src",
+  "tags": ["lang:py", "type:app"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["python"],
+      "outputs": [],
+      "options": {
+        "cwd": "{projectRoot}",
+        "commands": ["uv run ruff check .", "uv run ruff format --check ."],
+        "parallel": false
+      }
+    },
+    "format": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "uv run ruff format ."
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["python"],
+      "outputs": [],
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "uv run basedpyright src tests"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["python"],
+      "outputs": [],
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "uv run pytest"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "uv run uvicorn --factory flashcards_api.main:create_app --reload --reload-dir src"
+      }
+    }
+  }
+}
