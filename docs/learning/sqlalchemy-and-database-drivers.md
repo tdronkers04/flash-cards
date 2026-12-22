@@ -42,11 +42,11 @@ That works, but you write every SQL string by hand and get back plain tuples.
 
 ### Postgres drivers you'll see named
 
-| Driver | Notes |
-|---|---|
-| **psycopg2** | The classic driver, used for about 15 years. Sync only. Still everywhere in tutorials. |
+| Driver                            | Notes                                                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **psycopg2**                      | The classic driver, used for about 15 years. Sync only. Still everywhere in tutorials.                   |
 | **psycopg 3** (package `psycopg`) | Its modern successor. Supports **both sync and async**, server-side parameter binding and better typing. |
-| **asyncpg** | Async only and very fast, but it uses its own non-DB-API interface. |
+| **asyncpg**                       | Async only and very fast, but it uses its own non-DB-API interface.                                      |
 
 SQLAlchemy picks the driver from the URL scheme: `postgresql+psycopg://...` uses psycopg 3, and `postgresql+asyncpg://...` uses asyncpg.
 
@@ -54,7 +54,7 @@ SQLAlchemy picks the driver from the URL scheme: `postgresql+psycopg://...` uses
 
 SQLAlchemy has two layers, and both sit on top of the driver.
 
-**Core** is a SQL toolkit. You describe tables in Python and build queries as objects, and it generates the right SQL for the database. It also owns the **engine** (a connection *pool*, so each request doesn't open a new TCP connection) and transactions.
+**Core** is a SQL toolkit. You describe tables in Python and build queries as objects, and it generates the right SQL for the database. It also owns the **engine** (a connection _pool_, so each request doesn't open a new TCP connection) and transactions.
 
 **ORM** (Object-Relational Mapper) maps classes to tables and objects to rows:
 
