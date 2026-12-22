@@ -2,7 +2,7 @@
 
 A full-stack flash card progressive web app (PWA), deployed on Railway.
 
-> **Status:** pre-implementation. The repository holds the repo-setup spec and agent docs; no application code exists yet. Work is tracked as GitHub issues, starting with #11.
+> **Status:** early setup. The API skeleton exists; there are no flash card features yet. The plan is in `specs/repo-setup.md`, tracked as GitHub issues.
 
 ## What it will be
 
@@ -16,7 +16,12 @@ Requires Node 26 (`.node-version`), [pnpm](https://pnpm.io/installation), [uv](h
 pnpm install
 uv sync
 prek install   # git hooks
+
+cp apps/api/.env.example apps/api/.env
+pnpm nx serve api   # http://127.0.0.1:8000/api/health
 ```
+
+Check the API with `pnpm nx run-many -t lint typecheck test -p api`. Each target wraps a plain command in `apps/api/project.json` that also works without Nx, for example `cd apps/api && uv run pytest`.
 
 ## Architecture
 
