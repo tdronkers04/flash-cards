@@ -19,7 +19,7 @@ def read_until_listening(output: Iterable[str]) -> tuple[list[str], str]:
     pytest.fail(f"Server exited before listening:\n{''.join(lines)}")
 
 
-def test_server_writes_every_log_line_as_json(tmp_path: Path) -> None:
+def test_server_writes_every_log_line_as_json(tmp_path: Path, migrated_database_url: str) -> None:
     server = subprocess.Popen(
         [
             *(sys.executable, "-m", "uvicorn"),
@@ -27,7 +27,12 @@ def test_server_writes_every_log_line_as_json(tmp_path: Path) -> None:
             *("--port", "0"),
         ],
         cwd=tmp_path,
-        env={**os.environ, "ENVIRONMENT": "ci", "PYTHONUNBUFFERED": "1"},
+        env={
+            **os.environ,
+            "ENVIRONMENT": "ci",
+            "DATABASE_URL": migrated_database_url,
+            "PYTHONUNBUFFERED": "1",
+        },
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,

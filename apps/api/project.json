@@ -31,17 +31,25 @@
       "outputs": [],
       "options": {
         "cwd": "{projectRoot}",
-        "command": "uv run basedpyright src tests"
+        "command": "uv run basedpyright src tests alembic"
       }
     },
     "test": {
       "executor": "nx:run-commands",
       "cache": true,
-      "inputs": ["python"],
+      "inputs": ["python", "{workspaceRoot}/compose.yaml", { "env": "TEST_DATABASE_URL" }],
       "outputs": [],
       "options": {
         "cwd": "{projectRoot}",
         "command": "uv run pytest"
+      }
+    },
+    "migrate": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "uv run alembic upgrade head"
       }
     },
     "serve": {

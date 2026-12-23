@@ -11,13 +11,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 Uvicorn calls it with `uvicorn --factory flashcards_api.main:create_app`. A factory gives you two things:
 
 - **Importing has no side effects.** Nothing reads the environment until you call the function, so tests and tools can import the module freely.
-- **Tests choose the config.** `create_app(Settings(environment="ci"))` needs no environment variables.
+- **Tests choose the config.** `create_app(Settings(environment="ci", database_url=...))` needs no environment variables.
 
 ### Routers and the `/api` prefix
 
 Each feature gets a module with its own `APIRouter` (`health.py` declares `/health`). `main.py` mounts them all under one router with the `/api` prefix, so Caddy can forward paths unchanged (ADR-0001). FastAPI's built-in pages (`/docs`, `/redoc`, `/openapi.json`) ignore router prefixes, so `main.py` moves them under `/api` separately.
 
 The return type does real work: `async def get_health() -> Health` makes FastAPI validate the response and describe it in the OpenAPI schema. Later, the TypeScript client is generated from that schema.
+
+### Dependencies and lifespan
+
+An endpoint asks for what it needs in its signature. `session_factory: SessionFactory` makes FastAPI call `get_session_factory` and pass in the result, so the endpoint never looks up global state. Tests swap it with `app.dependency_overrides[get_session_factory]`, so the endpoint runs inside the test's transaction without knowing.
+
+The engine lives as long as the app, so it is created in the factory. The **lifespan** function closes its connections at shutdown: code before its `yield` runs at startup, and code after it at shutdown.
 
 ### The `src` layout
 
@@ -34,7 +40,7 @@ environment: Environment = Field(default=...)
 - **Required means no default.** If `ENVIRONMENT` is missing, the process exits with an error naming the field. A bad deploy then fails immediately, not on the first request that needs the setting.
 - **`Literal` rejects typos.** `prodution` is an error, not a new environment.
 - **Precedence:** constructor arguments, then environment variables, then `.env`. Railway's variables always beat a stray file.
-- **`hide_input_in_errors=True`** keeps values out of validation errors. Those errors end up in logs, and settings will soon include a database password.
+- **`hide_input_in_errors=True`** keeps values out of validation errors. Those errors end up in logs, and settings include a database password.
 
 `.env` is found relative to the **working directory**, so run the server from `apps/api`. The Nx target sets `cwd` for you.
 
@@ -56,11 +62,14 @@ Nx has no built-in understanding of Python, so `apps/api/project.json` is hand-w
 | ----------- | ------------------------------------------------- | ------ |
 | `lint`      | `uv run ruff check .` and `ruff format --check .` | yes    |
 | `format`    | `uv run ruff format .`                            | no     |
-| `typecheck` | `uv run basedpyright src tests`                   | yes    |
+| `typecheck` | `uv run basedpyright src tests alembic`           | yes    |
 | `test`      | `uv run pytest`                                   | yes    |
 | `serve`     | `uv run uvicorn --factory ... --reload`           | no     |
+| `migrate`   | `uv run alembic upgrade head`                     | no     |
 
 - **`inputs` decide when a cached result is stale.** The `python` named input covers every Python file in the project, both `pyproject.toml` files, `uv.lock`, `.python-version` and the CI workflow. It must match what the commands read: `ruff check .` reads the whole folder, so listing only `src` and `tests` would replay a pass while a new `alembic/` folder had errors. Leave out `uv.lock` and Nx would replay an old pass after a dependency upgrade.
+- **`test` has two extra inputs**: `compose.yaml`, so changing the Postgres version reruns the tests, and the `TEST_DATABASE_URL` environment variable. Nx can't see inside the database, so anything else that changes there won't invalidate the cache.
+- **`migrate` isn't cached** because its purpose is to change a database. Run it as `nx run api:migrate`, since `nx migrate` is a built-in command.
 - **`outputs: []`** says the target writes no files, so Nx only stores its terminal output and exit code.
 - **`format` isn't cached** because its purpose is to change files. Replaying its log would change nothing.
 - **`serve` is `continuous`**: it never finishes, so Nx won't wait for it to exit.
@@ -72,6 +81,8 @@ Nx has no built-in understanding of Python, so `apps/api/project.json` is hand-w
 - **`fetch-depth: 0`** fetches full history. The default checkout has one commit, so there is nothing to compare with.
 - **`nx-set-shas`** picks the base: the merge base for a PR, or the last commit that **passed** CI on `main` for a push.
 - **No path filters.** A required check that is skipped by a path filter stays pending and blocks the merge. Here the workflow always runs, and Nx decides whether there is work.
+
+The tests need Postgres, so the job declares a **service container**. GitHub starts it next to the job, waits for its health check to pass, and publishes it on `localhost:5432`, the same address Compose uses locally.
 
 `uv sync --frozen` installs exactly what `uv.lock` says, but doesn't check that the lockfile matches `pyproject.toml`. That's why `uv lock --check` runs first.
 
