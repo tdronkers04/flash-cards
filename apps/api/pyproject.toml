@@ -4,8 +4,11 @@ version = "0.0.0"
 description = "Flash card API"
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.168.4",
+    "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
     "structlog>=26.1.0",
     "uvicorn>=0.58.0",
 ]
@@ -18,3 +21,8 @@ build-backend = "uv_build"
 testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config"]
 filterwarnings = ["error"]
+anyio_mode = "auto"
+
+[tool.alembic]
+script_location = "%(here)s/alembic"
+file_template = "%%(year)d%%(month).2d%%(day).2d_%%(hour).2d%%(minute).2d_%%(rev)s_%%(slug)s"
