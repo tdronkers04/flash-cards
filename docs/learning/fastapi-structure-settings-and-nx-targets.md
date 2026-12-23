@@ -17,7 +17,7 @@ Uvicorn calls it with `uvicorn --factory flashcards_api.main:create_app`. A fact
 
 Each feature gets a module with its own `APIRouter` (`health.py` declares `/health`). `main.py` mounts them all under one router with the `/api` prefix, so Caddy can forward paths unchanged (ADR-0001). FastAPI's built-in pages (`/docs`, `/redoc`, `/openapi.json`) ignore router prefixes, so `main.py` moves them under `/api` separately.
 
-The return type does real work: `async def get_health() -> Health` makes FastAPI validate the response and describe it in the OpenAPI schema. Later, the TypeScript client is generated from that schema.
+The route decorator does real work: `response_model=Healthy` makes FastAPI validate the success response and describe it in the OpenAPI schema. `responses={503: {"model": Unhealthy}}` only documents the failure. The endpoint returns the 503 as a raw `Response`, which FastAPI sends without validating. Later, the TypeScript client is generated from that schema.
 
 ### Dependencies and lifespan
 
