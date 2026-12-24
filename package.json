@@ -16,6 +16,8 @@
     "@nx/eslint": "catalog:",
     "@nx/eslint-plugin": "catalog:",
     "@nx/js": "catalog:",
+    "@nx/vite": "catalog:",
+    "@nx/vitest": "catalog:",
     "eslint": "catalog:",
     "eslint-config-prettier": "catalog:",
     "nx": "catalog:",
