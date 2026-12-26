@@ -49,7 +49,7 @@ The root `pyproject.toml` is a **virtual workspace root**: it has `[tool.uv.work
 
 ```toml
 [tool.uv.workspace]
-members = ["apps/*"]
+members = ["apps/api"]
 ```
 
 - **One `uv.lock` and one `.venv`** for every Python member, which is the same idea as pnpm's single lockfile.
