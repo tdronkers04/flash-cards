@@ -7,7 +7,8 @@
     "sharedGlobals": [
       "{workspaceRoot}/.node-version",
       "{workspaceRoot}/pnpm-workspace.yaml",
-      "{workspaceRoot}/.github/workflows/ci.yml"
+      "{workspaceRoot}/.github/workflows/ci.yml",
+      "{workspaceRoot}/tsconfig.base.json"
     ],
     "python": [
       "{projectRoot}/**/*.py",
@@ -20,7 +21,8 @@
     "production": [
       "default",
       "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)",
-      "!{projectRoot}/eslint.config.mjs"
+      "!{projectRoot}/eslint.config.mjs",
+      "!{projectRoot}/src/test-setup.ts"
     ]
   },
   "plugins": [
@@ -28,6 +30,28 @@
       "plugin": "@nx/eslint/plugin",
       "options": {
         "targetName": "lint"
+      }
+    },
+    {
+      "plugin": "@nx/js/typescript",
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        }
+      }
+    },
+    {
+      "plugin": "@nx/vite/plugin",
+      "options": {
+        "buildTargetName": "build",
+        "serveTargetName": "serve"
+      }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test",
+        "testMode": "run"
       }
     }
   ],
@@ -41,6 +65,7 @@
       "cache": true
     },
     "typecheck": {
+      "inputs": ["default", "^production"],
       "cache": true
     },
     "test": {
